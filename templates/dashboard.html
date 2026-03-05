@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+
+<h2>🌍 Travel AI</h2>
+
+<a href="/dashboard">Dashboard</a>
+<a href="/planner">Plan Trip</a>
+<a href="/logout">Logout</a>
+
+<hr>
+
+<p>
+AI system that helps students choose destinations based on budget and preferences.
+</p>
+
+</div>
+
+<div class="main">
+
+<h1>Welcome, {{user}}</h1>
+
+<div class="card">
+
+<h3>Select Destination</h3>
+
+<form action="/planner" method="GET">
+
+<select name="destination">
+
+<option>Hyderabad</option>
+<option>Goa</option>
+<option>Bangalore</option>
+<option>Delhi</option>
+<option>Mumbai</option>
+<option>Chennai</option>
+<option>Kerala</option>
+<option>Manali</option>
+<option>Ooty</option>
+
+</select>
+
+<button type="submit">Plan Trip</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>

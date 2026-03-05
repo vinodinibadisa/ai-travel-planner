@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>AI Travel Planner</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>🌍 Travel AI</h2>
+
+<a href="/dashboard">Dashboard</a>
+
+<a href="/planner">Plan Trip</a>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+
+<div class="main">
+
+<h1>Plan Your Trip Using AI</h1>
+
+
+<div class="card">
+
+<form method="POST" action="/planner">
+
+<label>Enter City or Country</label>
+
+<input
+type="text"
+name="destination"
+placeholder="Example: goa trip, visit hyderabad"
+required>
+
+
+<label>Budget (INR)</label>
+
+<input
+type="number"
+name="budget"
+required>
+
+
+<label>Travel Days</label>
+
+<input
+type="number"
+name="days"
+required>
+
+
+<button type="submit">
+
+Generate AI Travel Plan
+
+</button>
+
+</form>
+
+</div>
+
+
+
+{% if result %}
+
+<div class="result">
+
+<h2>🌍 Destination: {{ result.destination }}</h2>
+
+<p><b>Transport:</b> {{ result.transport }}</p>
+
+<p><b>Hotel Type:</b> {{ result.hotel_type }}</p>
+
+<p><b>Days:</b> {{ result.days }}</p>
+
+
+
+<h3>📍 Places to Visit</h3>
+
+<div class="places">
+
+{% for place in result.places %}
+
+<div class="place-card">
+
+<img src="{{ place[1] }}" width="200">
+
+<p>{{ place[0] }}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+
+
+<h3>🍴 Famous Foods</h3>
+
+<ul>
+
+{% for food in result.foods %}
+
+<li>{{ food }}</li>
+
+{% endfor %}
+
+</ul>
+
+
+
+<h3>🏨 Recommended Hotels</h3>
+
+<ul>
+
+{% for hotel in result.hotels %}
+
+<li>{{ hotel }}</li>
+
+{% endfor %}
+
+</ul>
+
+
+</div>
+
+{% endif %}
+
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,108 @@
+body{
+margin:0;
+font-family:Segoe UI;
+background:#eef2f7;
+}
+
+/* LOGIN PAGE */
+
+.login-body{
+background:linear-gradient(to right,#4facfe,#00f2fe);
+}
+
+.login-card{
+background:white;
+width:350px;
+margin:120px auto;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 20px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:240px;
+height:100vh;
+background:#1e293b;
+color:white;
+position:fixed;
+padding:20px;
+}
+
+.sidebar a{
+display:block;
+color:white;
+padding:12px;
+text-decoration:none;
+border-radius:5px;
+}
+
+.sidebar a:hover{
+background:#334155;
+}
+
+/* MAIN */
+
+.main{
+margin-left:260px;
+padding:30px;
+}
+
+/* CARD */
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+width:400px;
+}
+
+/* INPUT */
+
+input, select{
+width:100%;
+padding:10px;
+margin:8px 0;
+}
+
+/* BUTTON */
+
+button{
+background:#2563eb;
+color:white;
+padding:10px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+width:100%;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+/* RESULT */
+
+.result{
+background:white;
+margin-top:20px;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+.places{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.place-card{
+background:white;
+padding:10px;
+border-radius:8px;
+box-shadow:0 0 8px gray;
+text-align:center;
+}
