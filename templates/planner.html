@@ -1,87 +1,68 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 
-<title>AI Travel Planner</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet" href="/static/style.css">
+<title>Travel Planner</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
 </head>
 
 <body>
 
-<div class="sidebar">
-
-<h2>🌍 Travel AI</h2>
-
-<a href="/dashboard">Dashboard</a>
-
-<a href="/planner">Plan Trip</a>
-
-<a href="/logout">Logout</a>
-
-</div>
-
-
 <div class="main">
 
-<h1>Plan Your Trip Using AI</h1>
-
+<h1>✈️ AI Travel Planner</h1>
 
 <div class="card">
 
-<form method="POST" action="/planner">
+<form method="POST">
 
-<label>Enter City or Country</label>
+<label>Enter Destination</label>
+<input type="text" name="destination" placeholder="Example: Paris, Goa, New York" required>
 
-<input
-type="text"
-name="destination"
-placeholder="Example: goa trip, visit hyderabad"
-required>
+<label>Number of Days</label>
+<select name="days">
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>5</option>
+<option>7</option>
+</select>
 
+<label>Transport</label>
+<select name="transport">
+<option>Flight</option>
+<option>Train</option>
+<option>Bus</option>
+<option>Car</option>
+</select>
 
-<label>Budget (INR)</label>
+<label>Stay Type</label>
+<select name="hotel_type">
+<option>Budget</option>
+<option>Standard</option>
+<option>Luxury</option>
+</select>
 
-<input
-type="number"
-name="budget"
-required>
-
-
-<label>Travel Days</label>
-
-<input
-type="number"
-name="days"
-required>
-
-
-<button type="submit">
-
-Generate AI Travel Plan
-
-</button>
+<button type="submit">Generate Travel Plan</button>
 
 </form>
 
 </div>
 
-
-
 {% if result %}
 
 <div class="result">
 
-<h2>🌍 Destination: {{ result.destination }}</h2>
+<h2>🌍 Travel Plan for {{ result.destination }}</h2>
 
 <p><b>Transport:</b> {{ result.transport }}</p>
-
-<p><b>Hotel Type:</b> {{ result.hotel_type }}</p>
-
+<p><b>Stay Type:</b> {{ result.hotel_type }}</p>
 <p><b>Days:</b> {{ result.days }}</p>
-
-
 
 <h3>📍 Places to Visit</h3>
 
@@ -91,7 +72,7 @@ Generate AI Travel Plan
 
 <div class="place-card">
 
-<img src="{{ place[1] }}" width="200">
+<img src="{{ place[1] }}" alt="place image">
 
 <p>{{ place[0] }}</p>
 
@@ -101,42 +82,27 @@ Generate AI Travel Plan
 
 </div>
 
-
-
-<h3>🍴 Famous Foods</h3>
+<h3>🍴 Recommended Foods</h3>
 
 <ul>
-
 {% for food in result.foods %}
-
 <li>{{ food }}</li>
-
 {% endfor %}
-
 </ul>
-
-
 
 <h3>🏨 Recommended Hotels</h3>
 
 <ul>
-
 {% for hotel in result.hotels %}
-
 <li>{{ hotel }}</li>
-
 {% endfor %}
-
 </ul>
-
 
 </div>
 
 {% endif %}
 
-
 </div>
 
 </body>
-
 </html>
